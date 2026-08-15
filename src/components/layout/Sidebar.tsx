@@ -1,0 +1,57 @@
+import { NavLink } from 'react-router-dom'
+import {
+  Bot,
+  Database,
+  FileText,
+  LayoutDashboard,
+  Truck,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react'
+import { NAV_ITEMS } from '../../lib/navigation'
+
+const iconMap: Record<string, LucideIcon> = {
+  LayoutDashboard,
+  Bot,
+  FileText,
+  Truck,
+  Wallet,
+  Database,
+}
+
+export function Sidebar() {
+  return (
+    <aside className="hidden w-64 shrink-0 border-l border-surface-border bg-white/80 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900 lg:block">
+      <div className="flex h-16 items-center border-b border-surface-border px-5 dark:border-slate-700">
+        <div>
+          <h1 className="bg-gradient-to-l from-royal-700 to-brand-600 bg-clip-text text-lg font-bold text-transparent dark:from-royal-400 dark:to-brand-400">
+            PRO CODERZ EGY
+          </h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400">نظام اللوجستيات المؤسسي</p>
+        </div>
+      </div>
+      <nav className="space-y-1 p-3">
+        {NAV_ITEMS.map((item) => {
+          const Icon = iconMap[item.icon] ?? LayoutDashboard
+          return (
+            <NavLink
+              key={item.id}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-gradient-to-l from-royal-50 to-brand-50 text-royal-700 ring-1 ring-royal-100 dark:bg-brand-900/30 dark:text-brand-300 dark:ring-0'
+                    : 'text-slate-600 hover:bg-royal-50/60 hover:text-royal-700 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`
+              }
+            >
+              <Icon className="h-5 w-5 shrink-0" />
+              <span>{item.label}</span>
+            </NavLink>
+          )
+        })}
+      </nav>
+    </aside>
+  )
+}

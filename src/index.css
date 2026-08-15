@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-200;
+  }
+
+  /* 1. عنوان الصفحة الرئيسي (مربع مستقل بحواف دائرية ولون هادئ) */
+  h1 {
+    @apply bg-sky-100/90 text-sky-950 border border-sky-300/70 rounded-2xl px-6 py-3 shadow-sm inline-block font-bold my-2
+           dark:bg-transparent dark:text-slate-100 dark:border-none dark:p-0;
+  }
+
+  /* 2. فصل عناصر رأس الجدول لتصبح أزراراً منفصلة كلياً بمسافات بينية */
+  table {
+    border-collapse: separate !important;
+    border-spacing: 0.5rem 0 !important;
+  }
+
+  thead th, table th {
+    @apply bg-sky-100/90 text-sky-950 px-4 py-3 font-bold text-sm text-center 
+           rounded-2xl border border-sky-300/70 shadow-sm
+           dark:bg-slate-800 dark:text-sky-300 dark:border-slate-700 !important;
+  }
+}
+
+@layer components {
+  /* 3. أزرار القائمة الجانبية والأزرار الرئيسية العامة */
+  .sidebar-btn, nav a, .hero-btn {
+    @apply flex items-center gap-3 px-5 py-3 my-1.5 rounded-2xl 
+           bg-sky-100/80 text-sky-950 border border-sky-300/70 
+           transition-all duration-200 font-bold shadow-sm
+           hover:bg-sky-600 hover:text-white hover:border-sky-700 hover:shadow-md hover:-translate-y-0.5
+           active:bg-sky-700 active:translate-y-0
+           dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800;
+  }
+
+  /* العنصر النشط (المُحدد حالياً) */
+  .sidebar-btn-active, nav a.active {
+    @apply bg-sky-600 text-white border-sky-700 font-bold shadow-md
+           dark:bg-slate-800 dark:text-sky-400 dark:border-slate-700;
+  }
+}
